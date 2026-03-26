@@ -1,0 +1,21 @@
+---
+- name: Встановлення та налаштування Nginx та PHP
+  hosts: webservers
+  become: yes
+  tasks:
+    - name: Оновлення кешу apt та встановлення Nginx
+      apt:
+        name: nginx
+        state: latest
+        update_cache: yes
+
+    - name: Встановлення інтерпретатора PHP
+      apt:
+        name: php
+        state: latest
+
+    - name: Налаштування Nginx (включення при старті та запуск)
+      systemd:
+        name: nginx
+        enabled: yes
+        state: started
